@@ -438,3 +438,46 @@ import OmniSegment, {
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
 <img width="896" alt="截圖 2024-02-19 下午3 00 20" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/9a8f4b86-a540-47fd-9400-cf2c85a48f5a">
+
+## Custom Event
+
+Please ensure the custom event predefined in OmniSegment as per the guidelines on [Custom Event documentation](https://github.com/omnitag/omnitag/wiki/%E8%87%AA%E5%AE%9A%E7%BE%A9%E4%BA%8B%E4%BB%B6-Custom-Event)
+
+### Syntax and Usage
+
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "omnisegment";
+
+   return (
+    <View style={styles.ScreenContainer}>
+     {PaymentList.map((data: {name: string, icon: string, isIcon: boolean}) => (
+            <TouchableOpacity
+              key={data.name}
+              onPress={() => {
+                setPaymentMode(data.name);
+
+                const event = OSGEventBuilder.custom('PaymentMode', data.name)
+                event.location = 'app://Payment'
+                event.locationTitle = 'RN Test App @Payment'
+
+                OmniSegment.trackEvent(event);
+              }}>
+              <PaymentMethod
+                paymentMode={paymentMode}
+                name={data.name}
+                icon={data.icon}
+                isIcon={data.isIcon}
+              />
+            </TouchableOpacity>
+          ))}
+    </View>
+  );
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="888" alt="截圖 2024-02-19 下午3 36 43" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/9fb672db-b951-46cf-904e-de539aaee3eb">
+
