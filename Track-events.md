@@ -17,7 +17,7 @@ you have the option to override the default values for bundleId, bundleVersion, 
 
 ```typescript
 OmniSegment.setAppId('setAppId');
-OmniSegment.appVersion('appVersion');
+OmniSegment.setAppVersion('appVersion');
 OmniSegment.setAppName('appName');
 OmniSegment.setDeviceId('deviceId');
 ```
