@@ -14,7 +14,7 @@ import OmniSegment, {
 
 const App = () => {
   useEffect(() => {
-    SplashScreen.hide();
+    
     OmniSegment.setFCMToken("Test FCM Token from RN");
     OmniSegment.setAppId("TestAppId");
     OmniSegment.setAppName("TestAppName");
