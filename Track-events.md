@@ -16,8 +16,8 @@ you have the option to override the default values for bundleId, bundleVersion, 
 > It's important to override these values only once. After setting them, all subsequent events will utilize the provided information.
 
 ```typescript
-OmniSegment.setBundleId('bundleId');
-OmniSegment.setBundleVersion('bundleVersion');
+OmniSegment.setAppId('setAppId');
+OmniSegment.appVersion('appVersion');
 OmniSegment.setAppName('appName');
 OmniSegment.setDeviceId('deviceId');
 ```
