@@ -56,22 +56,13 @@ import OmniSegment, {
   OSGProduct,
 } from "bebit-tech-react-native-app-sdk";
 
-const LoginScreen = ({ navigation }: any) => {
-  const handleLogin = () => {
-    
-    OmniSegment.login("omnisegment20240101"); // OmniSegment.login should be called with the unique user identifier (uid) of the member
-
-    OmniSegment.setFCMToken("Test FCM Token from RN");
-    OmniSegment.setCurrentPage("Login");
-
-    OmniSegment.setAppId("TestAppId");
-    OmniSegment.setAppName("TestAppName");
-    OmniSegment.setDeviceId("TestDeviceId"); // OmniSegment.setDeviceId should be called with the unique device identifier (cid)
-
+const RegisterScreen = ({ navigation }: any) => {
+  const handleRegister = () => {
+    OmniSegment.setCurrentPage("Register");
 
     const event = OSGEventBuilder.completeRegistration({email: 'renee@bebit-tech.com'})
-    event.location = 'app://Login' // you can set your deeplink here
-    event.locationTitle = 'Login'
+    event.location = 'app://Register' // you can set your deeplink here
+    event.locationTitle = 'Register'
     OmniSegment.trackEvent(event);
 
     navigation.navigate("Tab", { screen: "Home" });
@@ -96,21 +87,14 @@ import OmniSegment, {
   OSGProduct,
 } from "bebit-tech-react-native-app-sdk";
 
-const LoginScreen = ({ navigation }: any) => {
-  const handleLogin = () => {
+const RegisterScreen = ({ navigation }: any) => {
+  const handleRegister = () => {
     
-    OmniSegment.login("omnisegment20240101"); // OmniSegment.login should be called with the unique user identifier (uid) of the member
-
-    OmniSegment.setFCMToken("Test FCM Token from RN");
-    OmniSegment.setCurrentPage("Login");
-
-    OmniSegment.setAppId("TestAppId");
-    OmniSegment.setAppName("TestAppName");
-    OmniSegment.setDeviceId("TestDeviceId"); // OmniSegment.setDeviceId should be called with the unique device identifier (cid)
+    OmniSegment.setCurrentPage("Register");
 
     const event = OSGEventBuilder.completeRegistration({regType: 'Google'});
-    event.location = 'app://Login'
-    event.locationTitle = 'Login'
+    event.location = 'app://Register'
+    event.locationTitle = 'Register'
     OmniSegment.trackEvent(event);
 
     navigation.navigate("Tab", { screen: "Home" });
@@ -130,5 +114,5 @@ const LoginScreen = ({ navigation }: any) => {
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
-<img width="894" alt="截圖 2024-02-19 下午1 02 15" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/b210b12f-db86-4fda-b10e-57877f890bfa">
 
+<img width="889" alt="截圖 2024-02-19 下午1 07 53" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/f17451e2-af63-4891-bbed-ada058415ce7">
