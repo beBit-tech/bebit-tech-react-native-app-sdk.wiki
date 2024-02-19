@@ -15,7 +15,8 @@ import OmniSegment, {
   OSGProduct,
 } from "bebit-tech-react-native-app-sdk";
 
-const handleLogin = () => {
+const LoginScreen = ({ navigation }: any) => {
+  const handleLogin = () => {
     
     OmniSegment.login("omnisegment20240101"); // OmniSegment.login should be called with the unique user identifier (uid) of the member
 
@@ -24,11 +25,21 @@ const handleLogin = () => {
 
     OmniSegment.setAppId("TestAppId");
     OmniSegment.setAppName("TestAppName");
-    OmniSegment.setDeviceId("TestDeviceId");
+    OmniSegment.setDeviceId("TestDeviceId"); // OmniSegment.setDeviceId should be called with the unique device identifier (cid)
 
-  
+
+    const event = OSGEventBuilder.completeRegistration({email: 'renee@bebit-tech.com'})
     OmniSegment.trackEvent(event);
 
     navigation.navigate("Tab", { screen: "Home" });
+   };
+
+ return (
+   <View style={styles.container}>
+      <TouchableOpacity style={styles.button} onPress={handleLogin}>
+        <Text style={styles.buttonText}>Login</Text>
+      </TouchableOpacity>
+   </View>
+    )
   };
 ```
