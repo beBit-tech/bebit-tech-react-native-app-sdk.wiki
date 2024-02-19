@@ -3,6 +3,47 @@
 - Import OmniSegment SDK in your React Native project.
 - Ensure that the OmniSegment is properly initialized and configured.
 
+
+## App Open
+### Syntax and Usage
+
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+} from "bebit-tech-react-native-app-sdk";
+
+const App = () => {
+  useEffect(() => {
+    SplashScreen.hide();
+    OmniSegment.setFCMToken("Test FCM Token from RN");
+    OmniSegment.setAppId("TestAppId");
+    OmniSegment.setAppName("TestAppName");
+    OmniSegment.setDeviceId("TestDeviceId");
+    const event = OSGEventBuilder.appOpen()
+    event.location = 'app://LaunchApp'
+    event.locationTitle = 'RN Test App @OpenApp'
+    OmniSegment.trackEvent(event);
+  }, []);
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name='Login' component={LoginScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+};
+
+export default App;
+
+```
+### Explanation
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="896" alt="截圖 2024-02-19 中午12 55 01" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/6c10c5ed-ebaf-4354-9853-88388b16b206">
+
+
+
 ## Complete Registration
 ### Syntax and Usage
 
@@ -90,10 +131,3 @@ const LoginScreen = ({ navigation }: any) => {
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
 <img width="895" alt="截圖 2024-02-19 中午12 43 34" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/f40d4eaf-9003-4834-b301-f9bf4195e467">
-
-## Add To Cart
-### Syntax and Usage
-
-```Typescript
-
-```
