@@ -29,6 +29,8 @@ const LoginScreen = ({ navigation }: any) => {
 
 
     const event = OSGEventBuilder.completeRegistration({email: 'renee@bebit-tech.com'})
+    event.location = 'app://Login'
+    event.locationTitle = 'Login'
     OmniSegment.trackEvent(event);
 
     navigation.navigate("Tab", { screen: "Home" });
