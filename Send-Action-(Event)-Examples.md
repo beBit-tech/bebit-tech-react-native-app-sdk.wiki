@@ -330,3 +330,26 @@ const decrementCartItemQuantityHandler = (id: string, size: string) => {
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
 <img width="890" alt="截圖 2024-02-19 下午2 17 25" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/bc1e867b-b2fa-4836-8d20-f475b0f3120d">
+
+## Checkout
+### Syntax and Usage
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "bebit-tech-react-native-app-sdk";
+
+ useEffect(() => {
+    OmniSegment.setCurrentPage("Cart");
+    const products: [OSGProduct] = CartList.map((item: any) => ({id: item.id, name: item.name}));
+    const event = OSGEventBuilder.checkout(products)
+    event.location = 'app://Cart'
+    event.locationTitle = 'RN Test App @Cart'
+    OmniSegment.trackEvent(event);
+
+  }, [])
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="894" alt="截圖 2024-02-19 下午2 22 20" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/0b118036-3f95-4180-b6a8-a3113fd5b58a">
