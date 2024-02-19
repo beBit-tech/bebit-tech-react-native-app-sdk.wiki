@@ -20,7 +20,7 @@ const App = () => {
     OmniSegment.setAppName("TestAppName");
     OmniSegment.setDeviceId("TestDeviceId");
     const event = OSGEventBuilder.appOpen()
-    event.location = 'app://LaunchApp' // you can set your deeplink here
+    event.location = 'app://LaunchApp' // you can set your deeplink here, if you have
     event.locationTitle = 'RN Test App @OpenApp'
     OmniSegment.trackEvent(event);
   }, []);
@@ -92,7 +92,7 @@ const RegisterScreen = ({ navigation }: any) => {
     OmniSegment.setCurrentPage("Register");
 
     const event = OSGEventBuilder.completeRegistration({regType: 'Google'});
-    event.location = 'app://Register'
+    event.location = 'app://Register' // you can set your deeplink here, if you have
     event.locationTitle = 'Register'
     OmniSegment.trackEvent(event);
 
