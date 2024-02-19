@@ -130,4 +130,5 @@ const LoginScreen = ({ navigation }: any) => {
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
-<img width="895" alt="截圖 2024-02-19 中午12 43 34" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/f40d4eaf-9003-4834-b301-f9bf4195e467">
+<img width="894" alt="截圖 2024-02-19 下午1 02 15" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/b210b12f-db86-4fda-b10e-57877f890bfa">
+
