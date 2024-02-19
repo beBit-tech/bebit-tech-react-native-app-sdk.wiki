@@ -36,7 +36,6 @@ const App = () => {
 export default App;
 
 ```
-### Explanation
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
