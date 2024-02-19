@@ -42,6 +42,50 @@ export default App;
 
 <img width="893" alt="截圖 2024-02-19 下午1 03 22" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/a2e21145-57b7-4fa1-8f22-686ca2b8327b">
 
+## App Unsubscribe
+### Syntax and Usage
+
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+} from "omnisegment";
+
+
+const Logout = ({navigation}: any) => {
+  return (
+    <View style={styles.ImageContainer}>
+      <TouchableOpacity
+            onPress={() => {
+              OmniSegment.logout();
+              const event = OSGEventBuilder.appUnsubscribe()
+              event.location = 'app://Home'
+              event.locationTitle = 'RN Test App @Home'
+              OmniSegment.trackEvent(event);
+              
+              navigation.navigate("Login");
+
+            }}
+          >
+      <Image
+        source={require('../assets/app_images/avatar.png')}
+        style={styles.Image}
+      />
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+
+export default ProfilePic;
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+
+
+<img width="894" alt="截圖 2024-02-19 晚上8 02 13" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/4b88fdcc-3c78-470b-955d-6faed5a1955c">
+
 
 ## Complete Registration
 ### Syntax and Usage
