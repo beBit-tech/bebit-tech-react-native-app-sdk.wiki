@@ -381,3 +381,60 @@ import OmniSegment, {
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
 <img width="894" alt="截圖 2024-02-19 下午2 22 20" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/0b118036-3f95-4180-b6a8-a3113fd5b58a">
+
+## Product detail Impressions
+### Syntax and Usage
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "bebit-tech-react-native-app-sdk";
+
+useEffect(() => {
+    OmniSegment.setCurrentPage("Detail");
+
+    const event = OSGEventBuilder.productImpression([{id: ItemOfIndex.id, name: ItemOfIndex.name}])
+    event.location = 'app://Detail'
+    event.locationTitle = 'RN Test App @Detail'
+    OmniSegment.trackEvent(event);
+  }, [])
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="895" alt="截圖 2024-02-19 下午2 33 06" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/c487bbaf-98f2-4665-9dff-a36c28ed4520">
+
+## Purchases
+### Syntax and Usage
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "bebit-tech-react-native-app-sdk";
+
+ const buttonPressHandler = () => {
+    setShowAnimation(true);
+    addToOrderHistoryListFromCart();
+    calculateCartPrice();
+
+    const products: [OSGProduct] = CartList.map((item: any) => ({id: item.id, name: item.name}));
+    const event = OSGEventBuilder.purchase(`transactionId-${test}`,amount, products)
+    event.location = 'app://Payment'
+    event.locationTitle = 'RN Test App @Payment'
+    event.transactionShipping = "300"
+    event.transactionTax = "500"
+
+    OmniSegment.trackEvent(event);
+   
+    setTimeout(() => {
+      setShowAnimation(false);
+      navigation.navigate('Home');
+    }, 2000);
+  };
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="896" alt="截圖 2024-02-19 下午3 00 20" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/9a8f4b86-a540-47fd-9400-cf2c85a48f5a">
