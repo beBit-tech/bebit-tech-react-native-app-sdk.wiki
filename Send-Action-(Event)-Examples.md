@@ -45,3 +45,10 @@ const LoginScreen = ({ navigation }: any) => {
     )
   };
 ```
+
+### Explanation
+- The label dictionary can include various keys like `email` or `regeType`. These keys can be customized based on the data you want to track.
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="895" alt="截圖 2024-02-19 中午12 43 34" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/f40d4eaf-9003-4834-b301-f9bf4195e467">
