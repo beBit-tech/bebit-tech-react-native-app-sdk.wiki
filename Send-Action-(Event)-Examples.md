@@ -159,3 +159,37 @@ const CoffeCardAddToCart = ({
 
 <img width="894" alt="截圖 2024-02-19 下午1 48 17" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/ea33c843-e04a-44b7-a557-6cbfa0ff046e">
 
+## Product Impressions
+### Syntax and Usage
+
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "bebit-tech-react-native-app-sdk";
+
+const HomeScreen = ({ navigation }: any) => {
+  const CoffeeList = useStore((state: any) => state.CoffeeList);
+
+  useEffect(() => {
+    OmniSegment.login("omnisegment20240101")
+    OmniSegment.setCurrentPage("Home");
+
+    const products: [OSGProduct] = CoffeeList.map((i) => ({id: i.id, name: i.name}))
+    const event = OSGEventBuilder.productImpression(products)
+    event.location = 'app://Home'
+    event.locationTitle = 'RN Test App @Home'
+    OmniSegment.trackEvent(event);
+  },[])
+
+  return (
+    ...
+  );
+};
+```
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="898" alt="截圖 2024-02-19 下午1 54 15" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/90fcf56d-35a7-480a-bdd0-816f93915e9e">
+
