@@ -20,7 +20,7 @@ const App = () => {
     OmniSegment.setAppName("TestAppName");
     OmniSegment.setDeviceId("TestDeviceId");
     const event = OSGEventBuilder.appOpen()
-    event.location = 'app://LaunchApp'
+    event.location = 'app://LaunchApp' // you can set your deeplink here
     event.locationTitle = 'RN Test App @OpenApp'
     OmniSegment.trackEvent(event);
   }, []);
@@ -40,8 +40,8 @@ export default App;
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
-<img width="896" alt="截圖 2024-02-19 中午12 55 01" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/6c10c5ed-ebaf-4354-9853-88388b16b206">
 
+<img width="893" alt="截圖 2024-02-19 下午1 03 22" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/a2e21145-57b7-4fa1-8f22-686ca2b8327b">
 
 
 ## Complete Registration
@@ -70,7 +70,7 @@ const LoginScreen = ({ navigation }: any) => {
 
 
     const event = OSGEventBuilder.completeRegistration({email: 'renee@bebit-tech.com'})
-    event.location = 'app://Login'
+    event.location = 'app://Login' // you can set your deeplink here
     event.locationTitle = 'Login'
     OmniSegment.trackEvent(event);
 
