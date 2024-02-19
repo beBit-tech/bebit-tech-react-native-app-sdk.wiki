@@ -10,7 +10,7 @@
 ```Typescript
 import OmniSegment, {
   OSGEventBuilder,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const App = () => {
   useEffect(() => {
@@ -53,7 +53,7 @@ import OmniSegment, {
   OSGRecommendRequest,
   OSGRecommendType,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const RegisterScreen = ({ navigation }: any) => {
   const handleRegister = () => {
@@ -84,7 +84,7 @@ import OmniSegment, {
   OSGRecommendRequest,
   OSGRecommendType,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const RegisterScreen = ({ navigation }: any) => {
   const handleRegister = () => {
@@ -122,7 +122,7 @@ const RegisterScreen = ({ navigation }: any) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const CoffeCardAddToCart = ({
     id,
@@ -166,7 +166,7 @@ const CoffeCardAddToCart = ({
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const HomeScreen = ({ navigation }: any) => {
   const CoffeeList = useStore((state: any) => state.CoffeeList);
@@ -201,7 +201,7 @@ const HomeScreen = ({ navigation }: any) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 useEffect(() => {
     OmniSegment.login("omnisegment20240101")
@@ -228,7 +228,7 @@ useEffect(() => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const searchCoffee = (search: string) => {
     if (search != "") {
@@ -261,7 +261,7 @@ const searchCoffee = (search: string) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const HomeScreen = ({ navigation }: any) => {
 
@@ -314,7 +314,7 @@ const HomeScreen = ({ navigation }: any) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const ToggleFavourite = (favourite: boolean, type: string, id: string) => {
     if (favourite) {
@@ -340,7 +340,7 @@ const ToggleFavourite = (favourite: boolean, type: string, id: string) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 const decrementCartItemQuantityHandler = (id: string, size: string) => {
     decrementCartItemQuantity(id, size);
@@ -365,7 +365,7 @@ const decrementCartItemQuantityHandler = (id: string, size: string) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
  useEffect(() => {
     OmniSegment.setCurrentPage("Cart");
@@ -388,7 +388,7 @@ import OmniSegment, {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
 useEffect(() => {
     OmniSegment.setCurrentPage("Detail");
@@ -411,7 +411,7 @@ useEffect(() => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "bebit-tech-react-native-app-sdk";
+} from "omnisegment";
 
  const buttonPressHandler = () => {
     setShowAnimation(true);
