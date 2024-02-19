@@ -225,3 +225,58 @@ const searchCoffee = (search: string) => {
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
 <img width="890" alt="截圖 2024-02-19 下午2 00 23" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/260e64e6-626d-408b-8bc6-cebe5080420d">
+
+## Product Clicks
+### Syntax and Usage
+
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "bebit-tech-react-native-app-sdk";
+
+const HomeScreen = ({ navigation }: any) => {
+
+  return (
+    <FlatList
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => {
+            return (
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.push("Details", {
+                    index: item.index,
+                    id: item.id,
+                    type: item.type,
+                  });
+
+                  const event = OSGEventBuilder.productClicked([{id:item.id, name: item.name}])
+                  event.location = 'app://Home'
+                  event.locationTitle = 'RN Test App @Home'
+                  OmniSegment.trackEvent(event);
+                }}
+              >
+                <CoffeeCard
+                  id={item.id}
+                  index={item.index}
+                  type={item.type}
+                  roasted={item.roasted}
+                  imagelink_square={item.imagelink_square}
+                  name={item.name}
+                  special_ingredient={item.special_ingredient}
+                  average_rating={item.average_rating}
+                  price={item.prices[2]}
+                  buttonPressHandler={CoffeCardAddToCart}
+                />
+              </TouchableOpacity>
+            );
+          }}
+        />
+  );
+};
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="896" alt="截圖 2024-02-19 下午2 05 38" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/5be8cd6d-ea1e-4fa0-9842-dde2c2ccad0a">
+
