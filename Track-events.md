@@ -10,7 +10,10 @@ Each Event contains bundleId, bundleVersion, appName, deviceId, with the followi
 | appName    | CFBundleDisplayName (or CFBundleName) | App Name                   |
 | deviceId   | IDFA (or "${IDFV}-IDFV")              | AAID (or "${SSAID}-SSAID") |
 
-You can set these values by yourself:
+you have the option to override the default values for bundleId, bundleVersion, appName, and deviceId. By default, these are set as follows:
+
+> [!NOTE]
+> It's important to override these values only once. After setting them, all subsequent events will utilize the provided information.
 
 ```typescript
 OmniSegment.setBundleId('bundleId');
@@ -19,7 +22,14 @@ OmniSegment.setAppName('appName');
 OmniSegment.setDeviceId('deviceId');
 ```
 
-> Note: Setting these values will override the default values.
+
+> [!NOTE]
+> Manually setting these values will override the SDK's default configuration. 
+
+> [!IMPORTANT]
+> In our system, deviceId is referred to as cid. Before a user logs in, cid is used to ensure that all events triggered by the user are recorded in our system. This is particularly useful for maintaining user event tracking continuity prior to authentication.
+
+
 
 ### Track event
 
@@ -40,20 +50,20 @@ let customEvent = OSGEventBuilder.custom('...', '...');
 
 #### Build-in events
 
-| Event Name            | Static function                                                                |
-| --------------------- | ------------------------------------------------------------------------------ |
-| App Open              | appOpen()                                                                      |
-| App Unsubscribe       | appUnsubscribe()                                                               |
-| Product Impression    | productImpression(products: `[OSGProduct]`)                                    |
-| Product Click         | productClicked(products: `[OSGProduct]`)                                       |
-| Add to Cart           | addToCart(products: `[OSGProduct]`)                                            |
-| Remove from Cart      | removeFromCart(products: `[OSGProduct]`)                                       |
-| Checkout              | checkout(products: `[OSGProduct]`)                                             |
-| Purchase              | purchase(transactionId: `string`, revenue: `Number`, products: `[OSGProduct]`) |
-| Refund                | refund(transactionId: `string`, revenue: `Number`, products: `[OSGProduct]`)   |
-| Complete Registration | completeRegistration(label: `[string: Any]`) `email, regType is accepted`      |
-| Search                | search(label: `[string: Any]`) `search_string is accepted`                     |
-| Custom Event          | custom(action: `string`, value: `string`)                                      |
+| Event Name            | Static function                                                                |Recommended Calling Time |Description|  
+| --------------------- | ------------------------------------------------------------------------------ |------------------------|----------|
+| App Open              | appOpen()                                                                      |When the app is launched|Used for recording the FCM (Firebase Cloud Messaging) token upon app launch. This event is typically triggered every time the app is opened by the user.|
+| App Unsubscribe       | appUnsubscribe()                                                               |At user logout|Unsubscribes the user from push notifications. |
+| Product Impression    | productImpression(products: `[OSGProduct]`)                                    |||
+| Product Click         | productClicked(products: `[OSGProduct]`)                                       |||
+| Add to Cart           | addToCart(products: `[OSGProduct]`)                                            |||
+| Remove from Cart      | removeFromCart(products: `[OSGProduct]`)                                       |||
+| Checkout              | checkout(products: `[OSGProduct]`)                                             |||
+| Purchase              | purchase(transactionId: `string`, revenue: `Number`, products: `[OSGProduct]`) |||
+| Refund                | refund(transactionId: `string`, revenue: `Number`, products: `[OSGProduct]`)   |||
+| Complete Registration | completeRegistration(label: `[string: Any]`) `email, regType is accepted`      |||
+| Search                | search(label: `[string: Any]`) `search_string is accepted`                     |||
+| Custom Event          | custom(action: `string`, value: `string`)                                      |||
 
 #### Event Properties
 
@@ -65,7 +75,7 @@ let customEvent = OSGEventBuilder.custom('...', '...');
 | bundleVersion         | string                 | Bundle Version. If not set, will use default value |
 | appName               | string                 | App Name. If not set, will use default value       |
 | source                | string                 | Enum `WEB` or `APP`, default is `App`              |
-| location              | string?                | The page key where the event is triggered.         |
+| location              | string?                | The page key where the event is triggered，If a page view event follows a tracking link event, the location parameter needs to be updated accordingly        |
 | locationTitle         | string?                | The page title where the event is triggered.       |
 | products              | [OSGProduct]?          | The products related to the event.                 |
 | currencyCode          | string?                | The transaction currency code.                     |
