@@ -193,6 +193,34 @@ const HomeScreen = ({ navigation }: any) => {
 
 <img width="898" alt="截圖 2024-02-19 下午1 54 15" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/90fcf56d-35a7-480a-bdd0-816f93915e9e">
 
+#### For pages without products, create a product impression event using an empty OSGProduct list to track page views, ensuring complete user engagement analytics.
+
+### Syntax and Usage
+
+```Typescript
+import OmniSegment, {
+  OSGEventBuilder,
+  OSGProduct,
+} from "bebit-tech-react-native-app-sdk";
+
+useEffect(() => {
+    OmniSegment.login("omnisegment20240101")
+    OmniSegment.setCurrentPage("Home");
+
+    const event = OSGEventBuilder.productImpression([])
+    event.location = 'app://Home'
+    event.locationTitle = 'RN Test App @Home without any product'
+    OmniSegment.trackEvent(event);
+  },[])
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="890" alt="截圖 2024-02-19 下午2 27 32" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/a97f1edb-3299-4eeb-9416-7a4404166f01">
+
+
+
 ## Submit a search
 ### Syntax and Usage
 
