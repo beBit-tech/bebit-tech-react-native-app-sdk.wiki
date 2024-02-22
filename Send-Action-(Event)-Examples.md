@@ -10,7 +10,7 @@
 ```Typescript
 import OmniSegment, {
   OSGEventBuilder,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const App = () => {
   useEffect(() => {
@@ -48,7 +48,7 @@ export default App;
 ```Typescript
 import OmniSegment, {
   OSGEventBuilder,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 
 const Logout = ({navigation}: any) => {
@@ -97,7 +97,7 @@ import OmniSegment, {
   OSGRecommendRequest,
   OSGRecommendType,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const RegisterScreen = ({ navigation }: any) => {
   const handleRegister = () => {
@@ -128,7 +128,7 @@ import OmniSegment, {
   OSGRecommendRequest,
   OSGRecommendType,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const RegisterScreen = ({ navigation }: any) => {
   const handleRegister = () => {
@@ -166,7 +166,7 @@ const RegisterScreen = ({ navigation }: any) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const CoffeCardAddToCart = ({
     id,
@@ -210,7 +210,7 @@ const CoffeCardAddToCart = ({
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const HomeScreen = ({ navigation }: any) => {
   const CoffeeList = useStore((state: any) => state.CoffeeList);
@@ -245,7 +245,7 @@ const HomeScreen = ({ navigation }: any) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 useEffect(() => {
     OmniSegment.login("omnisegment20240101")
@@ -272,7 +272,7 @@ useEffect(() => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const searchCoffee = (search: string) => {
     if (search != "") {
@@ -305,7 +305,7 @@ const searchCoffee = (search: string) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const HomeScreen = ({ navigation }: any) => {
 
@@ -358,7 +358,7 @@ const HomeScreen = ({ navigation }: any) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const ToggleFavourite = (favourite: boolean, type: string, id: string) => {
     if (favourite) {
@@ -384,7 +384,7 @@ const ToggleFavourite = (favourite: boolean, type: string, id: string) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 const decrementCartItemQuantityHandler = (id: string, size: string) => {
     decrementCartItemQuantity(id, size);
@@ -409,7 +409,7 @@ const decrementCartItemQuantityHandler = (id: string, size: string) => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
  useEffect(() => {
     OmniSegment.setCurrentPage("Cart");
@@ -432,7 +432,7 @@ import OmniSegment, {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
 useEffect(() => {
     OmniSegment.setCurrentPage("Detail");
@@ -455,7 +455,7 @@ useEffect(() => {
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
  const buttonPressHandler = () => {
     setShowAnimation(true);
@@ -493,7 +493,7 @@ Please ensure the custom event predefined in OmniSegment as per the guidelines o
 import OmniSegment, {
   OSGEventBuilder,
   OSGProduct,
-} from "omnisegment";
+} from "@bebit-tech/omnisegment";
 
    return (
     <View style={styles.ScreenContainer}>
