@@ -42,7 +42,7 @@ export default App;
 
 <img width="893" alt="截圖 2024-02-19 下午1 03 22" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/a2e21145-57b7-4fa1-8f22-686ca2b8327b">
 
-## App Unsubscribe
+## App Unsubscribe / Logout
 ### Syntax and Usage
 
 ```Typescript
