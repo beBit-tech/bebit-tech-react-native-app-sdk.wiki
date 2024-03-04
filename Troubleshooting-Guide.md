@@ -13,13 +13,13 @@ use_frameworks! :linkage => :static
 
 註解下方：
 ```swift
-# :flipper_configuration => flipper_config,
+❌ :flipper_configuration => flipper_config,
 ```
 #### 解決方案 2：指定靜態框架而不影響 Flipper
 
 不需要新增
 ```swift
-use_frameworks! :linkage => :static ❌
+❌ use_frameworks! :linkage => :static 
 ```
 
 改為在 Podfile 中新增:
