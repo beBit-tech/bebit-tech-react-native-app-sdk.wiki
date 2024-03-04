@@ -4,7 +4,8 @@
 ![截圖 2024-03-04 下午3 56 45](https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/44d4a865-9a63-4aaa-8a7c-ce8b6e395e5a)
 <details>
 <summary> Solution </summary>
-ref : https://github.com/facebook/flipper/issues/2414
+
+reference : https://github.com/facebook/flipper/issues/2414
 
 調整 podfile，新增下方這一行
 ```swift
