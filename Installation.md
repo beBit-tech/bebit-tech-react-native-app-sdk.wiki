@@ -3,8 +3,8 @@
 ##### Supported versions
 
 - React Native 0.60 and above.
-- iOS 15.0 and above.
-- Android API XX and above.
+- iOS 13.0 and above.
+- Android API 10 and above.
 
 ### Step 1 - Adding the wrapper
 
