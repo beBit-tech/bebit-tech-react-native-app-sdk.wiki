@@ -5,6 +5,7 @@
 <details>
 <summary> Solution </summary>
 
+static framework 跟 flipper 互相衝突
 reference : https://github.com/facebook/flipper/issues/2414
 
 調整 podfile，新增下方這一行
@@ -13,7 +14,7 @@ use_frameworks! :linkage => :static
 ```
 註解下方這一行
 ```swift
-#flipper_configuration
+# :flipper_configuration => flipper_config,
 ```
 </detail>
 
