@@ -30,9 +30,7 @@ OmniSegment.clearUid()
 To ensure the OmniSegment SDK properly manages pop-up displays, it's essential to update the current page context. Each time a user navigates to a new page within your app, invoke the following method with a predefined page_key:
 
 ```typescript
-import OmniSegment, {
-  OSGEventBuilder,
-} from "@bebit-tech/omnisegment";
+import OmniSegment from "@bebit-tech/omnisegment";
 
 const HomeScreen = ({navigation}: any) => {
   useEffect(() => {
