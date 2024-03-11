@@ -36,6 +36,9 @@ const HomeScreen = ({navigation}: any) => {
   useEffect(() => {
     OmniSegment.setCurrentPage("Home");
   }, [])
+  return (
+    <></>
+  )
 }
 ```
 
