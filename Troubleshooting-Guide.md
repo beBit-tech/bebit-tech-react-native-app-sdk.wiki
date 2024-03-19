@@ -43,7 +43,7 @@ end
 ```
 參考資料：[Status of use_frameworks support? #4405](https://github.com/facebook/flipper/issues/4405#issuecomment-1630312861)
 
-### 2. iOS archive 遇到 use of undeclared identifier 'OmniSegment' in AppDelegate.m 的問題
+### 2. iOS archive 遇到 `use of undeclared identifier 'OmniSegment'` in `AppDelegate.m` 的問題
 
 請參考以下解決方案：
 
