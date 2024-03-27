@@ -276,17 +276,8 @@ import OmniSegment, {
 
 const searchCoffee = (search: string) => {
     if (search != "") {
-      ListRef?.current?.scrollToOffset({
-        animated: true,
-        offset: 0,
-      });
-      setCategoryIndex({ index: 0, category: categories[0] });
-      setSortedCoffee([
-        ...CoffeeList.filter((item: any) =>
-          item.name.toLowerCase().includes(search.toLowerCase())
-        ),
-      ]);
-      const event = OSGEventBuilder.search({label: search})
+
+      const event = OSGEventBuilder.search({search_string: search})
       event.location = 'app://Home'
       event.locationTitle = 'RN Test App @Home'
       OmniSegment.trackEvent(event);
@@ -296,7 +287,8 @@ const searchCoffee = (search: string) => {
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
-<img width="890" alt="截圖 2024-02-19 下午2 00 23" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/260e64e6-626d-408b-8bc6-cebe5080420d">
+![Screenshot 2024-03-27 at 6 23 58 PM](https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/e136dcee-b485-4d90-ba41-44f8074dcaa7)
+
 
 ## Product Clicks
 ### Syntax and Usage
