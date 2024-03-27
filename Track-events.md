@@ -61,8 +61,8 @@ let customEvent = OSGEventBuilder.custom('...', '...');
 | Checkout              | checkout(products: `[OSGProduct]`)                                             |||
 | Purchase              | purchase(transactionId: `string`, revenue: `Number`, products: `[OSGProduct]`) |||
 | Refund                | refund(transactionId: `string`, revenue: `Number`, products: `[OSGProduct]`)   |||
-| Complete Registration | completeRegistration(label: `[string: Any]`) `email, regType is accepted`      |||
-| Search                | search(label: `[string: Any]`) `search_string is accepted`                     |||
+| Complete Registration | completeRegistration({ email: "your email" }) `email, regType is accepted`      |||
+| Search                | search({ search_string: "your search string"})                      |||
 | Custom Event          | custom(action: `string`, value: `string`)                                      |||
 
 #### Event Properties
