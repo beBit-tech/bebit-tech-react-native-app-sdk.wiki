@@ -1,28 +1,32 @@
 
 
-### 1. iOS 找不到 module 的錯誤
+### 1. For the iOS error related to modules not being found
 ![截圖 2024-03-04 下午3 56 45](https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/44d4a865-9a63-4aaa-8a7c-ce8b6e395e5a)
 
-請參考以下兩種解決方案：
 
-#### 解決方案 1：解決靜態框架與 Flipper 的衝突
-在 Podfile 中新增：
+#### Solution 1: Resolving Conflict Between Static Frameworks and Flipper
+
+To resolve the conflict between static frameworks and Flipper in your Podfile, you can add the following line:
+
 ```swift
 use_frameworks! :linkage => :static
 ```
 
-註解下方：
+Then, comment out the following line to avoid the conflict with Flipper configuration:
+
 ```swift
 ❌ :flipper_configuration => flipper_config,
 ```
-#### 解決方案 2：指定靜態框架而不影響 Flipper
+#### Solution 2: Specifying Static Frameworks Without Affecting Flipper
 
-不需要新增
+If you want to specify static frameworks without affecting Flipper, there's no need to add:
+
 ```swift
 ❌ use_frameworks! :linkage => :static 
 ```
 
-改為在 Podfile 中新增:
+Instead, add the following to your Podfile:
+
 ```swift
 static_frameworks = ['Alamofire', 'OmniSegmentKit']
 pre_install do |installer|
@@ -37,17 +41,20 @@ pre_install do |installer|
 end
 
 ```
-保留，不需註解：
+
+Keep the following line without commenting it out:
+
 ```swift
 :flipper_configuration => flipper_config,
 ```
-參考資料：[Status of use_frameworks support? #4405](https://github.com/facebook/flipper/issues/4405#issuecomment-1630312861)
+Reference:：[Status of use_frameworks support? #4405](https://github.com/facebook/flipper/issues/4405#issuecomment-1630312861)
 
-### 2. iOS archive 遇到 `use of undeclared identifier 'OmniSegment'` in `AppDelegate.m` 的問題
+### 2. For the issue of encountering use of undeclared identifier 'OmniSegment' in AppDelegate.m during iOS archiving
 
-請參考以下解決方案：
 
-#### 解決方案 1：在 AppDelegate.h 中新增：
+#### Solution: Adding to AppDelegate.h
+
+In AppDelegate.h, you need to add the following import statement:
 
 ```swift
 #import <OmniSegmentKit/OmniSegmentKit-Swift.h>
