@@ -493,9 +493,7 @@ import OmniSegment, {
             <TouchableOpacity
               key={data.name}
               onPress={() => {
-                setPaymentMode(data.name);
-
-                const event = OSGEventBuilder.custom('PaymentMode', data.name)
+                const event = OSGEventBuilder.custom('Reservation', JSON.stringify({time: "2023-06-07T06:09:29.167342+00:00", store: "bebit", number: "2"}))
                 event.location = 'app://Payment'
                 event.locationTitle = 'RN Test App @Payment'
 
@@ -515,5 +513,6 @@ import OmniSegment, {
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
-<img width="888" alt="截圖 2024-02-19 下午3 36 43" src="https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/9fb672db-b951-46cf-904e-de539aaee3eb">
+
+![截圖 2024-04-01 上午10 42 00](https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/assets/32828379/e6d7c074-a4ae-4239-aebd-c0b9aa377e6d)
 
