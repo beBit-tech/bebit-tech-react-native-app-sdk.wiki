@@ -59,3 +59,41 @@ In AppDelegate.h, you need to add the following import statement:
 ```swift
 #import <OmniSegmentKit/OmniSegmentKit-Swift.h>
 ```
+
+### 3. Resolving Deployment Target Compatibility Issues
+
+<img width="1251" alt="截圖 2025-01-07 中午12 34 23" src="https://github.com/user-attachments/assets/3fa4c3ff-40f0-4139-8cda-5a02f2f5fd2f" />
+
+#### Solution: Setting Correct Deployment Target for Specific Pods
+
+Add the following post_install block to your Podfile to ensure correct deployment target settings:
+
+```swift
+post_install do |installer|
+  react_native_post_install(
+    installer,
+    config[:reactNativePath],
+    :mac_catalyst_enabled => false,
+    :ccache_enabled => podfile_properties['apple.ccacheEnabled'] == 'true',
+  )
+
+  # 🛑 Set deployment target for specific pods
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if ['Alamofire', 'OmniSegmentKit'].include?(target.name)
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+      end
+    end
+  end
+
+  # Disable code signing for resource bundles (necessary for Xcode 14)
+  installer.target_installation_results.pod_target_installation_results
+    .each do |pod_name, target_installation_result|
+    target_installation_result.resource_bundle_targets.each do |resource_bundle_target|
+      resource_bundle_target.build_configurations.each do |config|
+        config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+      end
+    end
+  end
+end
+```
