@@ -97,3 +97,19 @@ post_install do |installer|
   end
 end
 ```
+
+### 4. WKWebViewConfiguration Interface Declaration Issue
+
+> [!NOTE]
+> This issue will be resolved in the next version update
+
+
+<img width="1143" alt="截圖 2025-01-10 上午11 20 22" src="https://github.com/user-attachments/assets/2a788930-ed0a-4644-8601-e2bf2166e69e" />
+
+#### Current workaround: Add the following import to both AppDelegate.h and AppDelegate.mm
+
+```swift
+#import <WebKit/WebKit.h>
+```
+
+
