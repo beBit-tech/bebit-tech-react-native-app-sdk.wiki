@@ -43,6 +43,9 @@ end
 ```
 
 Keep the following line without commenting it out:
+> [!NOTE]
+> This line is not needed if you're using the new architecture.
+
 
 ```swift
 :flipper_configuration => flipper_config,
