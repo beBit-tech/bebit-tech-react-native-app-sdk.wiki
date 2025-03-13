@@ -1,5 +1,5 @@
 
-##  OmniSegment React Native SDK
+##  React Native SDK
 
 > [!IMPORTANT]
 	1 .	iOS:
