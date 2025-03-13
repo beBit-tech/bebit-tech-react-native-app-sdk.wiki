@@ -1,5 +1,5 @@
 
-##  OmniSegment SDK Integration Guide
+##  OmniSegment React Native SDK
 
 > [!IMPORTANT]
 	1 .	iOS:
