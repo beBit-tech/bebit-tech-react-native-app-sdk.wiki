@@ -9,5 +9,3 @@
 > ℹ️ **Android**.  
 > Minimum supported version: Android 7. Required for popups: Android 10+.
 
-> ℹ️ **React Native**.  
-> Minimum supported version: 0.60+.
