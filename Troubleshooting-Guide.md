@@ -104,7 +104,7 @@ end
 ### 4. WKWebViewConfiguration Interface Declaration Issue
 
 > [!NOTE]
-> This issue will be resolved in the next version update
+> This issue will be resolved in the [1.1.3](https://github.com/beBit-tech/bebit-tech-react-native-app-sdk/releases/tag/1.1.3)
 
 
 <img width="1143" alt="截圖 2025-01-10 上午11 20 22" src="https://github.com/user-attachments/assets/2a788930-ed0a-4644-8601-e2bf2166e69e" />
